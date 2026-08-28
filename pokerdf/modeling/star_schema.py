@@ -6,6 +6,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.dataset
 
+from pokerdf.utils.parse_buyin import parse_buyin
 from pokerdf.modeling.anonymize import (
     GdprMode,
     anonymize_table,
@@ -223,6 +224,20 @@ def build_dim_tournament(df: pd.DataFrame) -> pd.DataFrame:
         )
         .astype({Column.TOURN_ID: "int64"})
         .sort_values(ModelColumn.TOURN_FIRST_HAND_TIME_CET, ignore_index=True)
+    )
+
+    # Parse the buy-in into its numeric components
+    parsed = dim[Column.BUY_IN].apply(parse_buyin)
+    dim[ModelColumn.BUY_IN_PRIZE] = [values[0] for values in parsed]
+    dim[ModelColumn.BUY_IN_BOUNTY] = [values[1] for values in parsed]
+    dim[ModelColumn.BUY_IN_RAKE] = [values[2] for values in parsed]
+    dim[ModelColumn.CURRENCY] = [values[3] for values in parsed]
+    dim = dim.astype(
+        {
+            ModelColumn.BUY_IN_PRIZE: "float64",
+            ModelColumn.BUY_IN_BOUNTY: "float64",
+            ModelColumn.BUY_IN_RAKE: "float64",
+        }
     )
 
     return dim

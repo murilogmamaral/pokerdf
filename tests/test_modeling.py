@@ -548,6 +548,10 @@ def test_dim_tournament(source_df: pd.DataFrame) -> None:
         "TournTimezone",
         "Modality",
         "BuyIn",
+        "BuyInPrize",
+        "BuyInBounty",
+        "BuyInRake",
+        "Currency",
     ]
     row = dim.iloc[0]
     assert row["TournID"] == 99999
@@ -555,6 +559,10 @@ def test_dim_tournament(source_df: pd.DataFrame) -> None:
     assert row["TournFirstHandTimeCET"] == pd.Timestamp("2020-10-11 07:22:15")
     assert row["Modality"] == "USD Hold'em No Limit"
     assert row["BuyIn"] == "$1.84+$0.16"
+    assert row["BuyInPrize"] == 1.84
+    assert row["BuyInBounty"] is None or pd.isna(row["BuyInBounty"])
+    assert row["BuyInRake"] == 0.16
+    assert row["Currency"] == "$"
     # TableSize belongs to the fact table
     assert "TableSize" not in dim.columns
 
