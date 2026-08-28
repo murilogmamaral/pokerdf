@@ -268,7 +268,11 @@ The moments are those of the **first hand the owner's client logged**, which is 
 | TournFirstHandTimeLocal | Same moment on the clock of the owner (null when the client wrote no local time) | 2020-06-07 08:44:35 |
 | TournTimezone  | Time zone of the owner at the first hand, as abbreviated by the platform | BRT |
 | Modality       | The type of game being played        | USD Hold'em No Limit |
-| BuyIn          | The buy-in of the tournament         | $4.60+$0.40          |
+| BuyIn          | The buy-in of the tournament, as written by the platform | $4.60+$0.40          |
+| BuyInPrize     | Prize component of the buy-in, parsed as a number | 4.60 |
+| BuyInBounty    | Bounty component of knockout tournaments, parsed as a number (null for two-part buy-ins) | 0.25 |
+| BuyInRake      | Rake (fee) component of the buy-in, parsed as a number | 0.40 |
+| Currency       | Currency symbol of the buy-in, null for freerolls and play money | $ |
 
 #### dim_hand
 
